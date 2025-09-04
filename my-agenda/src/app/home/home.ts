@@ -1,10 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.html',
   styleUrls: ['./home.css'],
+  imports: [RouterLink], 
   animations: [
     trigger('welcomeAnimation', [
       state('in', style({ transform: 'scale(1)' })),

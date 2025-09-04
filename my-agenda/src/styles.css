@@ -1,1 +1,10 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-color: #752174;
+  --secondary-color: #581971;
+  --background-color: #F0ECC1;
+  --button-color: #478BF0;
+  --accent-color: #E4A0A6;
+  --background-color-start: #3B103A;
+  --background-color-end: #ff1b98;
+}
