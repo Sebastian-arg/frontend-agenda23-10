@@ -27,4 +27,5 @@ El frontend se ejecuta en el navegador del usuario y se centra en la interfaz de
 - **Listas de Tareas**: Se visualizará una lista para gestionar las tareas pendientes, con la posibilidad de interactuar directamente con ellas.
 - **Notificaciones en Tiempo Real**: El frontend mostrará avisos instantáneos en la aplicación, como recordatorios de eventos próximos.
 
-- **Comentarios de edicon del proyecto**: para ejecutar primero hacer cd my-agenda luego correr el build con 'ng serve --open'
+## Comentarios de edicon del proyecto
+ para ejecutar primero hacer cd my-agenda luego correr el build con 'ng serve --open'
