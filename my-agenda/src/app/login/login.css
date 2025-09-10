@@ -1,59 +1,93 @@
-.login-container {
+:host {
+  --primary-color: #752174;
+  --secondary-color: #F0ECC1;
+  --background-color: #581971;
+  --button-color: #752174;
+  --accent-color: #E4A0A6;
+  --background-color-start: #3B103A;
+  --background-color-end: #ff1b98;
+}
+
+.home-container {
   display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   height: 100vh;
   background: linear-gradient(135deg, var(--background-color-start), var(--background-color-end));
-}
-
-.login-form {
-  background-color: white; /* O un color de tu paleta, como --background-color */
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
+  color: var(--primary-color);
   text-align: center;
 }
 
-h2 {
-  color: var(--primary-color);
-  margin-bottom: 1.5rem;
+.welcome-box {
+  position: relative;
+  padding: 2rem 4rem;
+  margin-bottom: 2rem;
+  overflow: hidden; /* Muy importante para recortar las líneas */
+  /* Ajusta estos valores para que el recuadro tenga un tamaño adecuado */
+  width: fit-content; /* Se ajusta al contenido */
+  min-width: 400px;
+  height: 100px; /* Altura fija para el ejemplo */
+  display: flex; /* Para centrar el h1 si es necesario */
+  justify-content: center;
+  align-items: center;
 }
 
-.form-group {
-  margin-bottom: 1rem;
-  text-align: left;
+.welcome-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--secondary-color);
+  animation: line-animation 4s linear infinite;
 }
 
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-  color: var(--secondary-color);
+h1 {
+  font-size: 3rem;
+  color: white; /* Color del texto para que contraste con el fondo */
+  background-color: var(--accent-color); /* Fondo para el título */
+  padding: 0.5rem 1.5rem; /* Relleno para que el fondo se vea bien */
+  border-radius: 5px; /* Bordes ligeramente redondeados */
+  position: relative;
+  z-index: 1; /* Asegura que el texto esté sobre el borde animado */
 }
 
-input {
-  width: 100%;
-  padding: 0.8rem;
-  border: 1px solid var(--secondary-color);
-  border-radius: 4px;
-  box-sizing: border-box;
-}
-
-.submit-button {
-  width: 100%;
-  padding: 1rem;
+/* El resto de tus estilos para el botón, etc. */
+.login-button {
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 5px;
   background-color: var(--button-color);
   color: white;
-  border: none;
-  border-radius: 4px;
-  font-size: 1rem;
   cursor: pointer;
-  margin-top: 1rem;
-  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
 }
 
-.submit-button:hover {
+.login-button:hover {
+  transform: translateY(-3px);
   background-color: var(--accent-color);
+}
+
+.login-button:hover {
+  transform: translateY(-3px);
+  background-color: var(--accent-color);
+}
+
+@keyframes line-animation {
+  0% {
+    clip-path: polygon(0% 0%, 2px 0%, 2px 2px, 0% 2px);
+  }
+  25% {
+    clip-path: polygon(100% 0%, 100% 2px, 0% 2px, 0% 0%);
+  }
+  50% {
+    clip-path: polygon(100% 0%, 100% 100%, 98% 100%, 98% 0%);
+  }
+  75% {
+    clip-path: polygon(100% 100%, 0% 100%, 0% 98%, 100% 98%);
+  }
+  100% {
+    clip-path: polygon(0% 100%, 0% 0%, 2px 0%, 2px 100%);
+  }
 }
