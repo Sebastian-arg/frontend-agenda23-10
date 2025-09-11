@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http'; // 👈 import
 import { trigger, state, style, animate, transition } from '@angular/animations';
@@ -27,11 +27,15 @@ import { trigger, state, style, animate, transition } from '@angular/animations'
     ])
   ]
 })
+
 export class LoginComponent { 
-  // 👇 estas variables conectan con [(ngModel)]
+
   email: string = '';
   password: string = '';
-  constructor(private http: HttpClient) {} // 👈 inyectamos HttpClient
+
+  
+  constructor(private http: HttpClient, private router: Router) {} 
+
 
   login() {
     console.log('Email:', this.email);
@@ -43,7 +47,8 @@ export class LoginComponent {
     }).subscribe({
       next: (res: any) => {
         if (res.success) {
-          alert('Bienvenido ' + res.user.email);
+          alert('Bienvenido');
+          this.router.navigate(['../calendario/calendario']); 
         } else {
           alert(res.message);
         }

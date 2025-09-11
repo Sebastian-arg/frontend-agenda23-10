@@ -64,6 +64,23 @@ h1 {
   transition: transform 0.3s ease;
 }
 
+.emailLogin {
+  display: block;
+
+  margin: 10px 0px;
+}
+
+.contraLogin {
+  display: block;
+  margin-bottom: 10px;
+
+}
+
+.btnLogin {
+  margin-bottom: 15px;
+
+}
+
 .login-button:hover {
   transform: translateY(-3px);
   background-color: var(--accent-color);
@@ -91,3 +108,4 @@ h1 {
     clip-path: polygon(0% 100%, 0% 0%, 2px 0%, 2px 100%);
   }
 }
+
