@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router'; 
 import { FormsModule } from '@angular/forms';
-import { HttpClient, HttpClientModule } from '@angular/common/http'; // 👈 import
+import { HttpClient, HttpClientModule } from '@angular/common/http'; 
 import { trigger, state, style, animate, transition } from '@angular/animations';
 
 @Component({
@@ -9,20 +9,13 @@ import { trigger, state, style, animate, transition } from '@angular/animations'
   templateUrl: './login.html',
   styleUrls: ['./login.css'],
   standalone: true,
-  imports: [RouterLink, FormsModule],
+  imports: [ FormsModule],
+  
   animations: [
-    trigger('welcomeAnimation', [
-      state('in', style({ transform: 'scale(1)' })),
+    trigger('loginFadeIn', [
+      state('void', style({ opacity: 0, transform: 'translateY(20px)' })),
       transition(':enter', [
-        style({ transform: 'scale(0.5)', opacity: 0 }),
-        animate('1s ease-in', style({ transform: 'scale(1)', opacity: 1 }))
-      ])
-    ]),
-    trigger('fadeinAnimation', [
-      state('in', style({ opacity: 1 })),
-      transition(':enter', [
-        style({ opacity: 0 }),
-        animate('1.5s 1s ease-in')
+        animate('0.6s ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
       ])
     ])
   ]
@@ -33,9 +26,7 @@ export class LoginComponent {
   email: string = '';
   password: string = '';
 
-  
   constructor(private http: HttpClient, private router: Router) {} 
-
 
   login() {
     console.log('Email:', this.email);
@@ -47,15 +38,17 @@ export class LoginComponent {
     }).subscribe({
       next: (res: any) => {
         if (res.success) {
-          alert('Bienvenido');
-          this.router.navigate(['../calendario/calendario']); 
+          // No se usa alert() para evitar problemas en el navegador, usa un cuadro de mensaje
+          // o loguea la respuesta.
+          console.log('Bienvenido');
+          this.router.navigate(['/calendario']);
         } else {
-          alert(res.message);
+          console.log(res.message);
         }
       },
       error: (err) => {
         console.error('Error al conectar con el backend', err);
-        alert('No se pudo conectar con el servidor');
+        console.log('No se pudo conectar con el servidor');
       }
     });
   }

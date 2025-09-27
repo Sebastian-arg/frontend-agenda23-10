@@ -1,19 +1,13 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
+import { HomeComponent } from './home/home';
+import { RegisterComponent } from './register/register';
 import { LoginComponent } from './login/login';
-import { BrowserModule } from '@angular/platform-browser';
-import { FormsModule } from '@angular/forms'; // 👈 IMPORTANTE
-import { HttpClientModule } from '@angular/common/http'; // 👈 para poder usar HttpClient
-
+import { CalendarioComponent } from './calendario/calendario';
 
 export const routes: Routes = [
-  { path: '', component: LoginComponent },      // ruta raíz
-  { path: 'login', component: LoginComponent }  // opcional, si querés tener /login
+  { path: '', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
+  { path: 'calendario', component: CalendarioComponent }
 ];
 
-
-@NgModule({
-  imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
-})
-export class AppRoutingModule { }

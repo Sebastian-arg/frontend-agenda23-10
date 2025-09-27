@@ -8,40 +8,7 @@
   --background-color-end: #ff1b98;
 }
 
-.home-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background: linear-gradient(135deg, var(--background-color-start), var(--background-color-end));
-  color: var(--primary-color);
-  text-align: center;
-}
-
-.welcome-box {
-  position: relative;
-  padding: 2rem 4rem;
-  margin-bottom: 2rem;
-  overflow: hidden; /* Muy importante para recortar las líneas */
-  /* Ajusta estos valores para que el recuadro tenga un tamaño adecuado */
-  width: fit-content; /* Se ajusta al contenido */
-  min-width: 400px;
-  height: 100px; /* Altura fija para el ejemplo */
-  display: flex; /* Para centrar el h1 si es necesario */
-  justify-content: center;
-  align-items: center;
-}
-
-.welcome-box::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border: 2px solid var(--secondary-color);
-  animation: line-animation 4s linear infinite;
-}
-
-h1 {
+h2 {
   font-size: 3rem;
   color: white; /* Color del texto para que contraste con el fondo */
   background-color: var(--accent-color); /* Fondo para el título */
@@ -51,61 +18,79 @@ h1 {
   z-index: 1; /* Asegura que el texto esté sobre el borde animado */
 }
 
-/* El resto de tus estilos para el botón, etc. */
-.login-button {
-  padding: 1rem 2rem;
-  font-size: 1.2rem;
-  border: none;
-  border-radius: 5px;
-  background-color: var(--button-color);
-  color: white;
-  cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition: transform 0.3s ease;
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* Asegura que ocupe toda la altura de la ventana */
+  width: 100%;
+  /* El degradado del fondo, lo añadimos aquí */
+  background: linear-gradient(135deg, var(--background-color-start), var(--background-color-end));
 }
 
-.emailLogin {
-  display: block;
-
-  margin: 10px 0px;
+.login-card {
+  /* Fondo semi-transparente para la tarjeta */
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
 }
 
-.contraLogin {
-  display: block;
-  margin-bottom: 10px;
+.title {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
 
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
 }
 
 .btnLogin {
-  margin-bottom: 15px;
-
+  width: 100%;
+  padding: 12px;
+  background-color: #5d2b78;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
 }
 
-.login-button:hover {
-  transform: translateY(-3px);
-  background-color: var(--accent-color);
+.btnLogin:hover {
+  background-color: #7a42a0;
 }
 
-.login-button:hover {
-  transform: translateY(-3px);
-  background-color: var(--accent-color);
+a {
+  color: #5d2b78;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-@keyframes line-animation {
-  0% {
-    clip-path: polygon(0% 0%, 2px 0%, 2px 2px, 0% 2px);
-  }
-  25% {
-    clip-path: polygon(100% 0%, 100% 2px, 0% 2px, 0% 0%);
-  }
-  50% {
-    clip-path: polygon(100% 0%, 100% 100%, 98% 100%, 98% 0%);
-  }
-  75% {
-    clip-path: polygon(100% 100%, 0% 100%, 0% 98%, 100% 98%);
-  }
-  100% {
-    clip-path: polygon(0% 100%, 0% 0%, 2px 0%, 2px 100%);
-  }
+a:hover {
+  text-decoration: underline;
 }
-
